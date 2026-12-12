@@ -215,6 +215,7 @@ describe('createBitsnapEndpoints', () => {
           product: {
             id: 'prod_new',
             name: 'Mug',
+            description: 'Ceramic mug',
             status: 'PRODUCT_STATUS_DRAFT',
             price: { amount: 2500, currency: 'EUR' },
             availableQuantity: 10,
@@ -229,6 +230,7 @@ describe('createBitsnapEndpoints', () => {
           product: {
             id: 'prod_new',
             name: 'Mug',
+            description: 'Updated ceramic mug',
             status: 'PRODUCT_STATUS_PUBLISHED',
             price: { amount: 2900, currency: 'EUR' },
             availableQuantity: 8,
@@ -263,6 +265,7 @@ describe('createBitsnapEndpoints', () => {
       createMockReq({
         body: {
           name: 'Mug',
+          description: 'Ceramic mug',
           priceAmount: 2500,
           availableQuantity: 10,
           images: ['https://cdn.example.com/mug.jpg'],
@@ -273,21 +276,31 @@ describe('createBitsnapEndpoints', () => {
     const createdJson = (await created.json()) as {
       id: string
       revision: number
-      product: { priceCurrency: string }
+      product: { priceCurrency: string; description: string | null }
     }
     expect(createdJson.id).toBe('prod_new')
     expect(createdJson.revision).toBe(1)
     expect(createdJson.product.priceCurrency).toBe('EUR')
+    expect(createdJson.product.description).toBe('Ceramic mug')
 
     const updated = await patchEp.handler(
       createMockReq({
         routeParams: { id: 'prod_new' },
-        body: { revision: 1, status: 'PUBLISHED', priceAmount: 2900 },
+        body: {
+          revision: 1,
+          description: 'Updated ceramic mug',
+          status: 'PUBLISHED',
+          priceAmount: 2900,
+        },
       }),
     )
     expect(updated.status).toBe(200)
-    const updatedJson = (await updated.json()) as { revision: number }
+    const updatedJson = (await updated.json()) as {
+      revision: number
+      product: { description: string | null }
+    }
     expect(updatedJson.revision).toBe(2)
+    expect(updatedJson.product.description).toBe('Updated ceramic mug')
 
     const rateLimited = await readEp.handler(
       createMockReq({ routeParams: { id: 'prod_new' } }),

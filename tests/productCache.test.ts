@@ -23,6 +23,7 @@ const makeListItem = (overrides: Partial<ProductListItem> = {}): ProductListItem
 const makeManagedProduct = (overrides: Partial<ManagedProduct> = {}): ManagedProduct => ({
   id: 'prod_1',
   name: 'Coffee Mug',
+  description: null,
   status: 'PUBLISHED',
   priceAmount: 4900,
   priceCurrency: 'PLN',

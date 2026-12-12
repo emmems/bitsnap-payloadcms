@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       bitsnap-js:
-        specifier: ^1.8.1
-        version: 1.8.1(@tanstack/query-core@5.105.0)(@tanstack/react-query@5.105.0(@types/react@19.3.0)(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+        specifier: ^1.14.0
+        version: 1.14.0(@tanstack/query-core@5.105.0)(@tanstack/react-query@5.105.0(@types/react@19.3.0)(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       next:
         specifier: ^15.0.0 || ^16.0.0
         version: 16.4.3(@types/node@22.20.5)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
@@ -1213,8 +1213,8 @@ packages:
     resolution: {integrity: sha512-nk5wEsP4RiKjG+vF+uG8lFsEn4d7Y6FVDamzzftSunXOoOcOOkzcWdKVlGgFFwlUQCj63SgnUkLLGF8v7lufhw==}
     engines: {node: '>=12'}
 
-  bitsnap-js@1.8.1:
-    resolution: {integrity: sha512-9cDMIflpy4cYee05cAx9R6K2i41MgBYaSzJLGS/Qx8ZiI/VLuKqiMp8SRyJcfp9GapleR1hG8ueZcDrXGO9RFw==}
+  bitsnap-js@1.14.0:
+    resolution: {integrity: sha512-AOoLG6C7UBQN1EJodYh+3g3nkEVZXLyZHXjCoRLhat91ytFdUqbYqeh9Zy6EHnE1f6ezRHpZZ3tZzZc18PIcTQ==}
 
   body-scroll-lock@4.0.0-beta.0:
     resolution: {integrity: sha512-a7tP5+0Mw3YlUJcGAKUqIBkYYGlYxk2fnCasq/FUph1hadxlTRjF+gAcZksxANnaMnALjxEddmSi/H3OR8ugcQ==}
@@ -3301,7 +3301,7 @@ snapshots:
       execa: 5.1.1
       find-versions: 5.1.0
 
-  bitsnap-js@1.8.1(@tanstack/query-core@5.105.0)(@tanstack/react-query@5.105.0(@types/react@19.3.0)(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
+  bitsnap-js@1.14.0(@tanstack/query-core@5.105.0)(@tanstack/react-query@5.105.0(@types/react@19.3.0)(react@19.2.3))(react-dom@19.2.3(react@19.2.3))(react@19.2.3):
     dependencies:
       '@bufbuild/protobuf': 2.16.0
       '@connectrpc/connect': 2.3.0(@bufbuild/protobuf@2.16.0)

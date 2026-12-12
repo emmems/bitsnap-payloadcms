@@ -79,6 +79,7 @@ export function mapManagedProduct(product: Product): ManagedProduct {
   return {
     id: product.id,
     name: product.name,
+    description: product.description ?? null,
     status: toBitsnapStatus(product.status),
     priceAmount: product.price?.amount ?? null,
     priceCurrency: product.price?.currency ?? null,
@@ -126,6 +127,7 @@ export function mapVariantInput(
 export function mapCreateProductRequest(input: BitsnapCreateInput): CreateProductRequest {
   return {
     name: input.name,
+    ...(input.description !== undefined ? { description: input.description } : {}),
     price: {
       amount: input.priceAmount,
       currency: input.priceCurrency,
@@ -152,6 +154,7 @@ export function mapUpdateProductRequest(
     id,
     ...(patch.revision !== undefined ? { revision: patch.revision } : {}),
     ...(patch.name !== undefined ? { name: patch.name } : {}),
+    ...(patch.description !== undefined ? { description: patch.description } : {}),
     ...(patch.priceAmount !== undefined
       ? { price: { amount: patch.priceAmount, currency: priceCurrency } }
       : {}),

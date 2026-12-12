@@ -162,6 +162,8 @@ export const BitsnapManager = (props: BitsnapManagerProps) => {
 
   // Linked product edit state
   const [status, setStatus] = useState<BitsnapStatus>('DRAFT')
+  const [productDescription, setProductDescription] = useState('')
+  const [imagesCount, setImagesCount] = useState(0)
   const [price, setPrice] = useState('')
   const [productCurrency, setProductCurrency] = useState<string | null>(null)
   const [stock, setStock] = useState('')
@@ -176,6 +178,7 @@ export const BitsnapManager = (props: BitsnapManagerProps) => {
   // Unlinked create-or-link state
   const [unlinkedMode, setUnlinkedMode] = useState<UnlinkedMode>('create')
   const [newName, setNewName] = useState<string | null>(null)
+  const [newDescription, setNewDescription] = useState('')
   const [newPrice, setNewPrice] = useState('')
   const [newStatus, setNewStatus] = useState<BitsnapStatus>('DRAFT')
   const [newStock, setNewStock] = useState('')
@@ -218,6 +221,8 @@ export const BitsnapManager = (props: BitsnapManagerProps) => {
 
   const applyProduct = useCallback((product: ManagedProduct) => {
     setStatus(product.status)
+    setProductDescription(product.description ?? '')
+    setImagesCount(Array.isArray(product.images) ? product.images.length : 0)
     setPrice(minorUnitsToDecimal(product.priceAmount))
     setProductCurrency(product.priceCurrency)
     setStock(product.availableQuantity === null ? '' : String(product.availableQuantity))
@@ -414,6 +419,7 @@ export const BitsnapManager = (props: BitsnapManagerProps) => {
           body: JSON.stringify({
             revision,
             status,
+            description: productDescription,
             ...(priceAmount === undefined ? {} : { priceAmount, priceCurrency: activeCurrency }),
             ...(availableQuantity === undefined ? {} : { availableQuantity }),
             variants: payloadVariants,
@@ -465,6 +471,7 @@ export const BitsnapManager = (props: BitsnapManagerProps) => {
     linkedProductID,
     load,
     price,
+    productDescription,
     revision,
     status,
     stock,
@@ -508,6 +515,7 @@ export const BitsnapManager = (props: BitsnapManagerProps) => {
       const response = await fetch(`${apiBaseUrl}/products`, {
         body: JSON.stringify({
           name,
+          ...(newDescription.trim() ? { description: newDescription } : {}),
           priceAmount,
           priceCurrency: currency,
           status: newStatus,
@@ -557,6 +565,7 @@ export const BitsnapManager = (props: BitsnapManagerProps) => {
     canWrite,
     currency,
     dispatchFields,
+    newDescription,
     newImages,
     newName,
     newPrice,
@@ -789,6 +798,25 @@ export const BitsnapManager = (props: BitsnapManagerProps) => {
               </div>
             </div>
 
+            <div className="field-type row">
+              <div className="row__fields">
+                <div style={{ flex: '1 1 100%' }}>
+                  <TextareaInput
+                    description={strings.manager.descriptionDescription}
+                    label={strings.manager.descriptionLabel}
+                    onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
+                      setNewDescription(event.target.value)
+                    }
+                    path="bitsnapManager.newDescription"
+                    placeholder={strings.manager.descriptionPlaceholder}
+                    readOnly={!canWrite}
+                    rows={4}
+                    value={newDescription}
+                  />
+                </div>
+              </div>
+            </div>
+
             <div className="bitsnap-manager__actions">
               <Button
                 buttonStyle="primary"
@@ -884,6 +912,27 @@ export const BitsnapManager = (props: BitsnapManagerProps) => {
               </div>
             </div>
           </div>
+
+          <div className="field-type row">
+            <div className="row__fields">
+              <div style={{ flex: '1 1 100%' }}>
+                <TextareaInput
+                  description={strings.manager.descriptionDescription}
+                  label={strings.manager.descriptionLabel}
+                  onChange={(event: ChangeEvent<HTMLTextAreaElement>) =>
+                    setProductDescription(event.target.value)
+                  }
+                  path="bitsnapManager.description"
+                  placeholder={strings.manager.descriptionPlaceholder}
+                  readOnly={!canWrite}
+                  rows={5}
+                  value={productDescription}
+                />
+              </div>
+            </div>
+          </div>
+
+          <p className="bitsnap-manager__lead">{strings.manager.imagesManageHint(imagesCount)}</p>
 
           <section aria-labelledby="bitsnap-variants-title" className="bitsnap-manager__variants">
             <div className="bitsnap-manager__variants-header">

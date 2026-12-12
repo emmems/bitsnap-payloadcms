@@ -22,6 +22,10 @@ export type BitsnapStrings = {
     linkSearchPlaceholder: string
     linkSearchHelp: string
     nameLabel: string
+    descriptionLabel: string
+    descriptionDescription: string
+    descriptionPlaceholder: string
+    imagesManageHint: (count: number) => string
     priceLabel: (currency: string) => string
     basePriceLabel: (currency: string) => string
     statusLabel: string
@@ -119,6 +123,13 @@ const pl: BitsnapStrings = {
     linkSearchPlaceholder: 'Szukaj po nazwie produktu…',
     linkSearchHelp: 'Wybrany produkt zostanie przypisany do tego dokumentu po zapisaniu.',
     nameLabel: 'Nazwa',
+    descriptionLabel: 'Opis',
+    descriptionDescription: 'Opis produktu zapisywany w Bitsnapie (obsługuje Markdown).',
+    descriptionPlaceholder: 'Opis produktu…',
+    imagesManageHint: (count) =>
+      count > 0
+        ? `Zdjęcia produktu (${count}) są zarządzane w Bitsnapie — kliknij „Otwórz w Bitsnap”, aby dodać lub zmienić zdjęcia.`
+        : 'Zdjęcia produktu są zarządzane w Bitsnapie — kliknij „Otwórz w Bitsnap”, aby je dodać.',
     priceLabel: (currency) => `Cena (${currency})`,
     basePriceLabel: (currency) => `Cena bazowa (${currency})`,
     statusLabel: 'Status',
@@ -217,6 +228,13 @@ const en: BitsnapStrings = {
     linkSearchPlaceholder: 'Search by product name…',
     linkSearchHelp: 'The selected product will be linked to this document once you save.',
     nameLabel: 'Name',
+    descriptionLabel: 'Description',
+    descriptionDescription: 'Product description stored in Bitsnap (Markdown supported).',
+    descriptionPlaceholder: 'Product description…',
+    imagesManageHint: (count) =>
+      count > 0
+        ? `Product images (${count}) are managed in Bitsnap — click "Open in Bitsnap" to add or update photos.`
+        : 'Product images are managed in Bitsnap — click "Open in Bitsnap" to upload photos.',
     priceLabel: (currency) => `Price (${currency})`,
     basePriceLabel: (currency) => `Base price (${currency})`,
     statusLabel: 'Status',

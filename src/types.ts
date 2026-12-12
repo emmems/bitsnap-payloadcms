@@ -123,6 +123,7 @@ export type ManagedVariant = {
 export type ManagedProduct = {
   id: string
   name: string
+  description: string | null
   status: BitsnapStatus
   priceAmount: number | null
   priceCurrency: string | null

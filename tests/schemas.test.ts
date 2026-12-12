@@ -23,11 +23,13 @@ describe('createBitsnapCreateSchema', () => {
 
     const valid = schema.parse({
       name: 'Poster',
+      description: 'Limited edition print',
       priceAmount: 5000,
       availableQuantity: 25,
       images: ['https://cdn.example.com/a.jpg', 'https://cdn.example.com/b.png'],
     })
 
+    expect(valid.description).toBe('Limited edition print')
     expect(valid.availableQuantity).toBe(25)
     expect(valid.images).toHaveLength(2)
 
@@ -44,6 +46,7 @@ describe('bitsnapUpdateSchema', () => {
   it('accepts partial updates with revision, images, and variants', () => {
     const parsed = bitsnapUpdateSchema.parse({
       revision: 3,
+      description: 'Updated description',
       status: 'PUBLISHED',
       priceAmount: 9900,
       priceCurrency: 'PLN',
@@ -52,6 +55,7 @@ describe('bitsnapUpdateSchema', () => {
     })
 
     expect(parsed.revision).toBe(3)
+    expect(parsed.description).toBe('Updated description')
     expect(parsed.images).toEqual(['https://cdn.example.com/cover.webp'])
     expect(parsed.variants).toHaveLength(1)
   })

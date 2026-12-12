@@ -24,6 +24,7 @@ export function createBitsnapCreateSchema(defaultCurrency: string = DEFAULT_CURR
 
   return z.object({
     name: z.string().min(1),
+    description: z.string().optional(),
     priceAmount: z.number().int().nonnegative(),
     priceCurrency: z.string().min(1).default(normalizedCurrency),
     status: bitsnapStatusSchema.optional(),
@@ -38,6 +39,7 @@ export const bitsnapCreateSchema = createBitsnapCreateSchema()
 export const bitsnapUpdateSchema = z.object({
   revision: z.number().int().optional(),
   name: z.string().min(1).optional(),
+  description: z.string().optional(),
   priceAmount: z.number().int().nonnegative().optional(),
   priceCurrency: z.string().min(1).optional(),
   status: bitsnapStatusSchema.optional(),
